@@ -23,7 +23,7 @@ services:
       - PMA_PASSWORD=root
 
   www:
-    image: atsu666/acms:8.3
+    image: appleple/acms-dev:8.3
     privileged: true
     ports:
       - "80:80"

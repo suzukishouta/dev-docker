@@ -27,7 +27,7 @@ services:
       - PMA_PASSWORD=root
 
   www:
-    image: atsu666/ioncube:7.3
+    image: appleple/acms-dev-ioncube:7.4
     platform: linux/amd64
     privileged: true
     ports:
