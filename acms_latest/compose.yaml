@@ -9,9 +9,10 @@ services:
       - type: bind
         source: ./www
         target: /var/www/html
-      # - type: bind
-      #   source: /etc/localtime
-      #   target: /etc/localtime:ro
+      - type: tmpfs
+        target: /var/www/html/cache
+        tmpfs:
+          mode: 01777
     networks:
       - shark
 
