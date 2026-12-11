@@ -1,10 +1,11 @@
 services:
   phpmyadmin:
-    image: phpmyadmin:5.2.1
+    image: phpmyadmin:5.2.3
     environment:
       - PMA_ARBITRARY=1
-      - PMA_HOSTS=mysql80
-      # - PMA_HOSTS=mysql57:3307
+      - PMA_HOSTS=mysql84,mysql80,mysql57
+      - PMA_PORTS=3306,3306,3307
+      - PMA_VERBOSES=MySQL 8.4,MySQL 8.0,MySQL 5.7
       - PMA_USER=root
       - PMA_PASSWORD=root
       - VIRTUAL_HOST=phpmyadmin.localhost,www.phpmyadmin.localhost

@@ -38,7 +38,7 @@ services:
     image: mysql:5.7.40
     platform: linux/amd64
     ports:
-      - "3307:3306"
+      - "3307:3307"
     expose:
       - "3307"
     environment:
