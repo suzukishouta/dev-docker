@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: jwilder/nginx-proxy:1.5.2
+    image: jwilder/nginx-proxy
     volumes:
       - /var/run/docker.sock:/tmp/docker.sock:ro
       - ./custom_proxy_settings.conf:/etc/nginx/conf.d/my_custom_proxy_settings.conf:ro
