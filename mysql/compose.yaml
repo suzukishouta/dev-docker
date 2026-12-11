@@ -1,8 +1,26 @@
 services:
-  mysql80:
+  mysql84:
     image: mysql:8.4
     ports:
       - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - TZ=Asia/Tokyo
+    command: --innodb-use-native-aio=0
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_general_ci
+      --mysql-native-password=ON
+    volumes:
+      - type: volume
+        source: mysql84
+        target: /var/lib/mysql
+    networks:
+      - shark
+
+  mysql80:
+    image: mysql:8.0
+    ports:
+      - "3308:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=root
       - TZ=Asia/Tokyo
@@ -39,6 +57,8 @@ services:
 
 volumes:
   mysql80:
+    external: true
+  mysql84:
     external: true
   mysql57:
     external: true
